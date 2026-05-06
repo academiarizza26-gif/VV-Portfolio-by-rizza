@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Assistant Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --ink: #1A1612;
+    --gold: #C9973A;
+    --gold-light: #E8C87A;
+    --muted: #8A7F74;
+    --warm-white: #FFFDF9;
+    --border: #E0D8CE;
+    --tag-bg: #F0EAE0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,151,58,0.15);
+    animation: pulse 6s ease-in-out infinite;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,151,58,0.1);
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 400;
+    color: rgba(250,247,242,0.5);
+    margin-top: 20px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .meta-value {
+    font-size: 15px;
+    color: rgba(250,247,242,0.8);
+  }
+
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,151,58,0.15);
+    border: 1px solid rgba(201,151,58,0.3);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: var(--gold-light);
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 2px rgba(74,222,128,0.3);
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* NAV */
+  nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav-link {
+    padding: 18px 24px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+    border-bottom-color: var(--gold);
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 48px;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #4A4540;
+    margin-bottom: 20px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .stat-card {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    background: var(--gold);
+    opacity: 0.08;
+    border-radius: 0 0 0 60px;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(250,247,242,0.5);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* SERVICES */
+  #services { background: var(--warm-white); }
+  #services > * { max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
+
+  .services-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--warm-white);
+    padding: 36px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--cream); }
+
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* TOOLS */
+  .tools-category {
+    margin-bottom: 56px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .category-icon { font-size: 20px; }
+
+  .category-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .category-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tools-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tool-tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tool-tag:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .tool-tag .tool-icon { font-size: 15px; }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 48px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .job-period {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    background: rgba(201,151,58,0.1);
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .job-company {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .job-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .job-bullets li {
+    font-size: 14px;
+    color: #4A4540;
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+
+  .job-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* SKILLS BARS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .skill-item {
+    margin-bottom: 20px;
+  }
+
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .skill-name { font-weight: 500; }
+  .skill-pct { color: var(--muted); }
+
+  .skill-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .cert-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .cert-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 20px rgba(201,151,58,0.1);
+  }
+
+  .cert-icon { font-size: 28px; flex-shrink: 0; }
+
+  .cert-name {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  #contact { background: var(--ink); color: var(--cream); }
+
+  .contact-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-cta h2 {
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+
+  .contact-cta p {
+    font-size: 16px;
+    color: rgba(250,247,242,0.5);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 16px 36px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(250,247,242,0.08);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-item-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .contact-item-value {
+    font-size: 16px;
+    color: rgba(250,247,242,0.8);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #110E0B;
+    color: rgba(250,247,242,0.3);
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 60px 24px; }
+    .header-inner { padding: 60px 24px; }
+    .nav-inner { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="home">
+  <div class="header-inner">
+    <p class="eyebrow">Virtual Assistant Portfolio</p>
+    <h1>Alexandra<br><em>Reyes</em></h1>
+    <p class="subtitle">Professional Virtual Assistant & Remote Operations Specialist</p>
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">Experience</span>
+        <span class="meta-value">7+ Years</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Location</span>
+        <span class="meta-value">Remote — Worldwide</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Timezone</span>
+        <span class="meta-value">EST / Flexible</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Rate</span>
+        <span class="meta-value">$25–$45 / hr</span>
+      </div>
+    </div>
+    <div class="availability-badge">
+      <span class="dot"></span>
+      Available for new clients · Full-time & Part-time
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#tools" class="nav-link">Tools</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#certifications" class="nav-link">Certifications</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Who I Am</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Detail-driven.<br>Deadline-obsessed.</h2>
+      <p>I'm a seasoned Virtual Assistant with over 7 years of experience supporting entrepreneurs, executives, and growing teams across industries — from e-commerce and real estate to SaaS startups and content creators.</p>
+      <p>My superpower is anticipating needs before they become problems. I handle the operational noise so you can focus on the work that actually moves your business forward.</p>
+      <p>From inbox zero to fully automated workflows, I bring both technical fluency and a sharp eye for process improvement to every engagement.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">150+</div>
+        <div class="stat-label">Clients Served</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Client Retention</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">40+</div>
+        <div class="stat-label">Tools Mastered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<div id="services" style="background: var(--warm-white);">
+  <div class="services-wrapper">
+    <p class="section-label">What I Offer</p>
+    <h2>Core Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <div class="service-title">Administrative Support</div>
+        <div class="service-desc">Calendar management, email triage, travel coordination, data entry, document preparation, and executive assistance.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <div class="service-title">E-commerce Operations</div>
+        <div class="service-desc">Product listing, order management, customer service, inventory tracking, supplier coordination, and returns handling.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <div class="service-title">Social Media Management</div>
+        <div class="service-desc">Content scheduling, community management, analytics reporting, hashtag research, and audience engagement.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✍️</div>
+        <div class="service-title">Content & Copywriting</div>
+        <div class="service-desc">Blog posts, newsletters, product descriptions, captions, email sequences, and proofreading.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Research & Reporting</div>
+        <div class="service-desc">Market research, competitor analysis, data compilation, report generation, and lead list building.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <div class="service-title">Workflow Automation</div>
+        <div class="service-desc">Zapier/Make.com automations, SOP creation, CRM setup, system integrations, and process optimization.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💬</div>
+        <div class="service-title">Customer Support</div>
+        <div class="service-desc">Live chat support, ticket management, FAQ creation, helpdesk setup, and customer onboarding.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <div class="service-title">Real Estate VA</div>
+        <div class="service-desc">MLS listings, CRM management, transaction coordination, lead follow-up, and appointment scheduling.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <div class="service-title">Digital Marketing Support</div>
+        <div class="service-desc">Ad campaign management, email marketing, funnel coordination, analytics tracking, and SEO tasks.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <p class="section-label">Tech Stack</p>
+  <h2>Tools & Platforms</h2>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">📅</span>
+      <span class="category-name">Calendar & Scheduling</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">📆</span> Google Calendar</span>
+      <span class="tool-tag"><span class="tool-icon">🗓</span> Calendly</span>
+      <span class="tool-tag"><span class="tool-icon">⏰</span> Acuity Scheduling</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Outlook Calendar</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Cal.com</span>
+      <span class="tool-tag"><span class="tool-icon">📲</span> Doodle</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Fantastical</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">💬</span>
+      <span class="category-name">Communication & Email</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">📧</span> Gmail</span>
+      <span class="tool-tag"><span class="tool-icon">🔷</span> Outlook</span>
+      <span class="tool-tag"><span class="tool-icon">💬</span> Slack</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Discord</span>
+      <span class="tool-tag"><span class="tool-icon">🎥</span> Zoom</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Microsoft Teams</span>
+      <span class="tool-tag"><span class="tool-icon">🎙</span> Google Meet</span>
+      <span class="tool-tag"><span class="tool-icon">💙</span> Skype</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> WhatsApp Business</span>
+      <span class="tool-tag"><span class="tool-icon">✈️</span> Telegram</span>
+      <span class="tool-tag"><span class="tool-icon">💬</span> Loom</span>
+      <span class="tool-tag"><span class="tool-icon">🔔</span> Front</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">✅</span>
+      <span class="category-name">Project & Task Management</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Asana</span>
+      <span class="tool-tag"><span class="tool-icon">🟦</span> Trello</span>
+      <span class="tool-tag"><span class="tool-icon">🔴</span> Monday.com</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Notion</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> ClickUp</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Basecamp</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Jira</span>
+      <span class="tool-tag"><span class="tool-icon">📌</span> Todoist</span>
+      <span class="tool-tag"><span class="tool-icon">🎯</span> Airtable</span>
+      <span class="tool-tag"><span class="tool-icon">📋</span> Wrike</span>
+      <span class="tool-tag"><span class="tool-icon">🗂</span> Teamwork</span>
+      <span class="tool-tag"><span class="tool-icon">📝</span> Any.do</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">📝</span>
+      <span class="category-name">Documents & Productivity</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">📄</span> Google Docs</span>
+      <span class="tool-tag"><span class="tool-icon">📊</span> Google Sheets</span>
+      <span class="tool-tag"><span class="tool-icon">📊</span> Google Slides</span>
+      <span class="tool-tag"><span class="tool-icon">📝</span> Microsoft Word</span>
+      <span class="tool-tag"><span class="tool-icon">📊</span> Microsoft Excel</span>
+      <span class="tool-tag"><span class="tool-icon">📊</span> PowerPoint</span>
+      <span class="tool-tag"><span class="tool-icon">📁</span> Google Drive</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Dropbox</span>
+      <span class="tool-tag"><span class="tool-icon">☁️</span> OneDrive</span>
+      <span class="tool-tag"><span class="tool-icon">📦</span> Box</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Notion</span>
+      <span class="tool-tag"><span class="tool-icon">📋</span> Evernote</span>
+      <span class="tool-tag"><span class="tool-icon">✏️</span> Quip</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">👥</span>
+      <span class="category-name">CRM & Sales</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">☁️</span> Salesforce</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> HubSpot CRM</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Zoho CRM</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Pipedrive</span>
+      <span class="tool-tag"><span class="tool-icon">🔴</span> Keap (Infusionsoft)</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Close CRM</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Freshsales</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> ActiveCampaign</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Copper CRM</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Follow Up Boss</span>
+      <span class="tool-tag"><span class="tool-icon">🏠</span> LionDesk</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> GoHighLevel</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">📧</span>
+      <span class="category-name">Email Marketing</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🐒</span> Mailchimp</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> ActiveCampaign</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> ConvertKit</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Klaviyo</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Constant Contact</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Drip</span>
+      <span class="tool-tag"><span class="tool-icon">📧</span> GetResponse</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Brevo (Sendinblue)</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Campaign Monitor</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> MailerLite</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> AWeber</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">🛒</span>
+      <span class="category-name">E-commerce Platforms</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Shopify</span>
+      <span class="tool-tag"><span class="tool-icon">🟦</span> WooCommerce</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> BigCommerce</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Amazon Seller Central</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> eBay Seller Hub</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Etsy Shop Manager</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Walmart Marketplace</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Wix eCommerce</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Squarespace Commerce</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Oberlo / DSers</span>
+      <span class="tool-tag"><span class="tool-icon">📦</span> ShipStation</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Printful</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">📱</span>
+      <span class="category-name">Social Media Management</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🦉</span> Hootsuite</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Buffer</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Later</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Sprout Social</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Publer</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> SocialBee</span>
+      <span class="tool-tag"><span class="tool-icon">📌</span> Tailwind</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Planoly</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> MeetEdgar</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Meta Business Suite</span>
+      <span class="tool-tag"><span class="tool-icon">🎵</span> TikTok Creator Studio</span>
+      <span class="tool-tag"><span class="tool-icon">📸</span> LinkedIn Scheduler</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">🎨</span>
+      <span class="category-name">Design & Creative</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🎨</span> Canva</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Adobe Creative Suite</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Figma</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> PicMonkey</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Crello (VistaCreate)</span>
+      <span class="tool-tag"><span class="tool-icon">🎬</span> Adobe Premiere</span>
+      <span class="tool-tag"><span class="tool-icon">🎥</span> CapCut</span>
+      <span class="tool-tag"><span class="tool-icon">🎞</span> Lumen5</span>
+      <span class="tool-tag"><span class="tool-icon">🖼</span> Stencil</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Visme</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">⚙️</span>
+      <span class="category-name">Automation & Integration</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">⚡</span> Zapier</span>
+      <span class="tool-tag"><span class="tool-icon">🟦</span> Make (Integromat)</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> n8n</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Pabbly Connect</span>
+      <span class="tool-tag"><span class="tool-icon">🔴</span> IFTTT</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Automate.io</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Power Automate</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Tray.io</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">💰</span>
+      <span class="category-name">Accounting & Finance</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🟢</span> QuickBooks</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Xero</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> FreshBooks</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Wave Accounting</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Zoho Books</span>
+      <span class="tool-tag"><span class="tool-icon">📊</span> Sage</span>
+      <span class="tool-tag"><span class="tool-icon">💸</span> Bill.com</span>
+      <span class="tool-tag"><span class="tool-icon">💳</span> Stripe</span>
+      <span class="tool-tag"><span class="tool-icon">💵</span> PayPal Business</span>
+      <span class="tool-tag"><span class="tool-icon">🧾</span> Invoicely</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Harvest</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">💬</span>
+      <span class="category-name">Customer Support & Helpdesk</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Zendesk</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Freshdesk</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Intercom</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Help Scout</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Gorgias</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> LiveChat</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Tidio</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Re:amaze</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Crisp</span>
+      <span class="tool-tag"><span class="tool-icon">💬</span> Drift</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">🌐</span>
+      <span class="category-name">Website & CMS</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🔵</span> WordPress</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Squarespace</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Wix</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Webflow</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Shopify (CMS)</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Ghost</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Kajabi</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Teachable</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Thinkific</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> ClickFunnels</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Leadpages</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">🤖</span>
+      <span class="category-name">AI & Productivity Tools</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🟣</span> ChatGPT</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Claude (Anthropic)</span>
+      <span class="tool-tag"><span class="tool-icon">💎</span> Gemini</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Jasper AI</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Copy.ai</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Writesonic</span>
+      <span class="tool-tag"><span class="tool-icon">🎨</span> Midjourney</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Otter.ai</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Fireflies.ai</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Grammarly</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Hemingway App</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">📊</span>
+      <span class="category-name">Analytics & SEO</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">📊</span> Google Analytics</span>
+      <span class="tool-tag"><span class="tool-icon">🔍</span> Google Search Console</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> SEMrush</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Ahrefs</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Moz</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Ubersuggest</span>
+      <span class="tool-tag"><span class="tool-icon">📈</span> Hotjar</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Databox</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Looker Studio</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Rank Math</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Yoast SEO</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">🎙</span>
+      <span class="category-name">Transcription & Audio</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Otter.ai</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> Rev</span>
+      <span class="tool-tag"><span class="tool-icon">🟣</span> Descript</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Sonix</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> Trint</span>
+      <span class="tool-tag"><span class="tool-icon">🎙</span> Whisper (OpenAI)</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Fathom</span>
+    </div>
+  </div>
+
+  <div class="tools-category">
+    <div class="category-header">
+      <span class="category-icon">🔐</span>
+      <span class="category-name">Password & Security</span>
+      <span class="category-line"></span>
+    </div>
+    <div class="tools-tags">
+      <span class="tool-tag"><span class="tool-icon">🔑</span> LastPass</span>
+      <span class="tool-tag"><span class="tool-icon">🟢</span> 1Password</span>
+      <span class="tool-tag"><span class="tool-icon">🔵</span> Bitwarden</span>
+      <span class="tool-tag"><span class="tool-icon">🟠</span> Dashlane</span>
+      <span class="tool-tag"><span class="tool-icon">⚫</span> NordPass</span>
+    </div>
+  </div>
+
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work History</p>
+  <h2>Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="job-header">
+        <span class="job-title">Senior Executive Virtual Assistant</span>
+        <span class="job-period">2022 — Present</span>
+      </div>
+      <div class="job-company">Self-Employed / Multiple Clients · Remote</div>
+      <ul class="job-bullets">
+        <li>Managed full calendars and inboxes for 3 concurrent C-level executives, reducing email response time by 60%.</li>
+        <li>Built and maintained automated reporting dashboards using Airtable + Zapier, saving 10+ hours/week.</li>
+        <li>Coordinated international travel logistics for executive teams across 15+ countries.</li>
+        <li>Onboarded and trained 2 junior VAs, creating SOPs used across client teams.</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="job-header">
+        <span class="job-title">E-commerce Virtual Assistant</span>
+        <span class="job-period">2019 — 2022</span>
+      </div>
+      <div class="job-company">Shopify & Amazon Brands · Remote</div>
+      <ul class="job-bullets">
+        <li>Managed product listings, inventory, and supplier communications for a 500-SKU Shopify store.</li>
+        <li>Handled 100+ daily customer service tickets via Gorgias, maintaining a 4.9/5 satisfaction score.</li>
+        <li>Coordinated Amazon FBA shipments, reorder points, and PPC campaign monitoring.</li>
+        <li>Reduced order processing errors by 40% through updated SOPs and QA checklists.</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="job-header">
+        <span class="job-title">Social Media & Content VA</span>
+        <span class="job-period">2017 — 2019</span>
+      </div>
+      <div class="job-company">Digital Marketing Agency · Remote</div>
+      <ul class="job-bullets">
+        <li>Managed social media accounts for 8 clients across Instagram, Facebook, LinkedIn, and Pinterest.</li>
+        <li>Grew combined follower base by 120K in 18 months through consistent content strategy.</li>
+        <li>Created weekly analytics reports and presented insights to account managers.</li>
+        <li>Designed graphics and scheduling content using Canva, Later, and Buffer.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Proficiency</p>
+  <h2>Core Competencies</h2>
+  <div class="skills-grid">
+    <div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Calendar & Email Management</span><span class="skill-pct">98%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="98"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">E-commerce Operations</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Social Media Management</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">CRM Management</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Workflow Automation</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Customer Support</span><span class="skill-pct">96%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="96"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Research & Reporting</span><span class="skill-pct">94%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="94"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Content Writing & Editing</span><span class="skill-pct">87%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="87"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Graphic Design (Canva)</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Basic Bookkeeping</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-label">Credentials</p>
+  <h2>Certifications & Training</h2>
+  <div class="cert-grid">
+    <div class="cert-card"><span class="cert-icon">🏆</span><div><div class="cert-name">Google Workspace Professional</div><div class="cert-issuer">Google · 2023</div></div></div>
+    <div class="cert-card"><span class="cert-icon">🎓</span><div><div class="cert-name">HubSpot CRM Certified</div><div class="cert-issuer">HubSpot Academy · 2023</div></div></div>
+    <div class="cert-card"><span class="cert-icon">⚡</span><div><div class="cert-name">Zapier Automation Expert</div><div class="cert-issuer">Zapier · 2022</div></div></div>
+    <div class="cert-card"><span class="cert-icon">🛒</span><div><div class="cert-name">Shopify Partner Certified</div><div class="cert-issuer">Shopify · 2022</div></div></div>
+    <div class="cert-card"><span class="cert-icon">📊</span><div><div class="cert-name">Google Analytics (GA4)</div><div class="cert-issuer">Google · 2023</div></div></div>
+    <div class="cert-card"><span class="cert-icon">📱</span><div><div class="cert-name">Social Media Marketing</div><div class="cert-issuer">Meta Blueprint · 2022</div></div></div>
+    <div class="cert-card"><span class="cert-icon">🎯</span><div><div class="cert-name">ClickUp Power User</div><div class="cert-issuer">ClickUp Academy · 2023</div></div></div>
+    <div class="cert-card"><span class="cert-icon">💼</span><div><div class="cert-name">Virtual Assistant Masterclass</div><div class="cert-issuer">VA Bootcamp · 2021</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" style="background: var(--ink);">
+  <div class="contact-wrapper">
+    <div class="contact-grid">
+      <div class="contact-cta">
+        <p class="section-label" style="color: var(--gold);">Let's Work Together</p>
+        <h2>Ready to take<br><em style="color: var(--gold); font-style: italic;">things off<br>your plate?</em></h2>
+        <p>Whether you need 10 hours a week or a full-time partner, I'm ready to jump in and make your life easier. Let's talk about what you need.</p>
+        <a href="mailto:alexandra@vareyes.com" class="btn-primary">Get In Touch</a>
+      </div>
+      <div class="contact-details">
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-value">alexandra@vareyes.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Location</span>
+          <span class="contact-item-value">Remote — Available Worldwide</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Availability</span>
+          <span class="contact-item-value">Mon–Fri, 8AM–6PM EST (Flexible)</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Languages</span>
+          <span class="contact-item-value">English (Native) · Spanish (Fluent)</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Response Time</span>
+          <span class="contact-item-value">Within 2 business hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Alexandra Reyes · Virtual Assistant Portfolio · Built with care
+</footer>
+
+<script>
+  // Animate skill bars on scroll
+  const fills = document.querySelectorAll('.skill-fill');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-width');
+        e.target.style.width = w + '%';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => observer.observe(f));
+</script>
+</body>
+</html>
+
+Make
